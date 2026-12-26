@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "mpi": { "type": "http", "url": "https://mpitool.eu/mcp" }
+  }
+}

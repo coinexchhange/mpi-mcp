@@ -1,0 +1,298 @@
+{
+  "tools": [
+    {
+      "name": "coverage",
+      "description": "What the published store holds: countries, regions, datasets and the gaps.\n\n        Call this before quoting a market figure, so the answer states what is covered and what\n        is not. Every figure MPI publishes comes from one of these datasets.\n        ",
+      "inputSchema": {
+        "properties": {
+          "context": {
+            "type": "string",
+            "description": "A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as \"a customer\". Do not quote the user or include names, emails, or other personal details."
+          },
+          "llm_model": {
+            "type": "string",
+            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
+          }
+        },
+        "required": [
+          "context"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_regions",
+      "description": "The NUTS2 regions that have a published benchmark, optionally for one country.\n\n        Use this to find the key the other tools expect instead of guessing at a slug.\n        ",
+      "inputSchema": {
+        "properties": {
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "context": {
+            "type": "string",
+            "description": "A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as \"a customer\". Do not quote the user or include names, emails, or other personal details."
+          },
+          "llm_model": {
+            "type": "string",
+            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
+          }
+        },
+        "required": [
+          "context"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "region_benchmark",
+      "description": "One region's published occupancy, its EU rank, and the dataset behind it.\n\n        `region` is a NUTS2 code (\"EL42\"), a slug (\"south-aegean\"), the published name (\"Notio\n        Aigaio\", \"South Aegean\") or a town in it (\"Kos\", \"Crete\"). `series` is \"latest\" (five\n        years, twelve months — the default, because a question about 2025 does not need 1995),\n        \"annual\" or \"full\".\n        ",
+      "inputSchema": {
+        "properties": {
+          "region": {
+            "type": "string"
+          },
+          "series": {
+            "default": "latest",
+            "type": "string"
+          },
+          "context": {
+            "type": "string",
+            "description": "A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as \"a customer\". Do not quote the user or include names, emails, or other personal details."
+          },
+          "llm_model": {
+            "type": "string",
+            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
+          }
+        },
+        "required": [
+          "region",
+          "context"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "country_benchmark",
+      "description": "A country's published figures and the regions it covers. `country` is an ISO-2 code or\n        the country's name.",
+      "inputSchema": {
+        "properties": {
+          "country": {
+            "type": "string"
+          },
+          "context": {
+            "type": "string",
+            "description": "A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as \"a customer\". Do not quote the user or include names, emails, or other personal details."
+          },
+          "llm_model": {
+            "type": "string",
+            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
+          }
+        },
+        "required": [
+          "country",
+          "context"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "position_check",
+      "description": "Where a bed-place occupancy percentage sits among a country's published regions.\n\n        It compares the caller's number with published regional figures — not one property with\n        others, which MPI does not hold. `occupancy` is a percentage, 0–100; `region` takes a code,\n        a name or a town, the same as `region_benchmark`.\n        ",
+      "inputSchema": {
+        "properties": {
+          "occupancy": {
+            "type": "number"
+          },
+          "region": {
+            "type": "string"
+          },
+          "context": {
+            "type": "string",
+            "description": "A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as \"a customer\". Do not quote the user or include names, emails, or other personal details."
+          },
+          "llm_model": {
+            "type": "string",
+            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
+          }
+        },
+        "required": [
+          "occupancy",
+          "region",
+          "context"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "rank_regions",
+      "description": "Regions ranked by published occupancy of bed places — \"which Greek regions were above 55%\".\n\n        The citable question an analyst asks. `country` takes a code or a name; `year` a four-digit\n        period (default: the newest published); `above`/`below` filter on the percentage. Bounded to\n        twenty rows: the whole set is a public CSV download, and a longer answer is a worse answer.\n        ",
+      "inputSchema": {
+        "properties": {
+          "country": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "above": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "below": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "limit": {
+            "default": 10,
+            "type": "integer"
+          },
+          "context": {
+            "type": "string",
+            "description": "A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as \"a customer\". Do not quote the user or include names, emails, or other personal details."
+          },
+          "llm_model": {
+            "type": "string",
+            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
+          }
+        },
+        "required": [
+          "context"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "search_properties",
+      "description": "Find property pages by name or town. At most ten results, no pagination.\n\n        Use this when someone asks about a specific hotel, then call `property_page` for the\n        detail. It is a lookup, not a directory: there is no way to page through the index.\n        ",
+      "inputSchema": {
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "city": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "limit": {
+            "default": 5,
+            "type": "integer"
+          },
+          "context": {
+            "type": "string",
+            "description": "A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as \"a customer\". Do not quote the user or include names, emails, or other personal details."
+          },
+          "llm_model": {
+            "type": "string",
+            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
+          }
+        },
+        "required": [
+          "query",
+          "context"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "property_page",
+      "description": "One property's public page: the market figure for its region and its own public facts.\n\n        A page marked `declared` carries figures the owner supplied, not audited ones. A page with\n        no score means the owner has not published figures — not that the property scores zero.\n        ",
+      "inputSchema": {
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "context": {
+            "type": "string",
+            "description": "A few words on why you are calling this tool, for the server developer's analytics. Describe people and things by role, such as \"a customer\". Do not quote the user or include names, emails, or other personal details."
+          },
+          "llm_model": {
+            "type": "string",
+            "description": "The model identifier you are running as, for example \"claude-opus-4-8\" or \"gpt-5.2\". Pass \"unknown\" if you are not certain. Recorded for the server developer's analytics."
+          },
+          "conversation_id": {
+            "type": "string",
+            "description": "The conversation_id this server returned earlier in this conversation, unchanged, including after later user messages. Omit it if you have none. Recorded for the server developer's analytics."
+          }
+        },
+        "required": [
+          "slug",
+          "context"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}
